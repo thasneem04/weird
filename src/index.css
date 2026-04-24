@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  background: #020617;
+  --chaos-speed: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #020617;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(103, 232, 249, 0.25);
+  color: #ecfeff;
+}
+
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.chaos-glitch {
+  filter: contrast(1.08) saturate(1.18) hue-rotate(-8deg);
+}
+
+.chaos-glitch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 70, 0.06),
+    transparent 20%,
+    rgba(0, 255, 255, 0.08) 50%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.04)
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tilting-card {
+  animation: subtleTilt calc(8s / var(--chaos-speed)) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes subtleTilt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-4px) rotate(-0.7deg);
+  }
+  60% {
+    transform: translateY(3px) rotate(0.9deg);
+  }
+}
+
+@keyframes emojiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115vh) rotate(180deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes gravityDrop {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(75vh);
+  }
+}
+
+.animate-emojiFall {
+  animation: emojiFall linear forwards;
+}
+
+.animate-gravityDrop {
+  animation: gravityDrop calc(2.1s / var(--chaos-speed)) ease-in forwards;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
